@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meu-app
+  namespace: meu-app
+  labels:
+    app: meu-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: meu-app
+  template:
+    metadata:
+      labels:
+        app: meu-app
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "80"
+        prometheus.io/path: "/"
+    spec:
+      containers:
+      - name: meu-app
+        image: meu-app:local
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80

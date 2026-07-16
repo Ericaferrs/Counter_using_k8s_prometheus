@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu App K8s</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; background: #f0f0f0; }
+        h1 { color: #326CE5; }
+        .counter { font-size: 48px; font-weight: bold; color: #333; }
+        button { padding: 10px 20px; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Meu App no Kubernetes</h1>
+    <p>Contador de Visitas:</p>
+    <div class="counter" id="counter">0</div>
+    <br>
+    <button onclick="increment()">Clique aqui!</button>
+
+    <script>
+        let count = 0;
+        function increment() {
+            count++;
+            document.getElementById('counter').textContent = count;
+        }
+    </script>
+</body>
+</html>
