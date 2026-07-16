@@ -1,1 +1,1 @@
-# Counter_using_k8s_prometheus
+Counter using k8s and prometheus
