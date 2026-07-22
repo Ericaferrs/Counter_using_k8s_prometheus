@@ -1,4 +1,5 @@
 == MY APP ON KUBERNETES WITH MONITORING ==
+
 Simple project to demonstrate skills with Docker, Kubernetes, Prometheus, and Git. A containerized web application, deployed on a Kubernetes cluster with basic monitoring.
 
 == ABOUT THE PROJECT ==
@@ -36,7 +37,7 @@ Git
 == HOW TO RUN ==
 
 Clone the repository:
-git clone https://github.com/Ericaferrs/meu-app-k8s.git
+git clone https://github.com/Ericaferrs/Counter_using_k8s_prometheus
 cd meu-app-k8s
 
 Create the Kind cluster:
@@ -83,7 +84,8 @@ The visit counter is currently stateless:
 Each pod has its own memory
 The counter resets when reloading the page
 Each user has their own counter
-NEXT STEPS:
+
+== NEXT STEPS ==
 
 Implement Redis for shared counter
 Use Persistent Volume for persistence
