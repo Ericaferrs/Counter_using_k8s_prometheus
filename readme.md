@@ -1,124 +1,94 @@
-================================================================================
-🚀 MEU APP NO KUBERNETES COM MONITORAMENTO
-================================================================================
+== MY APP ON KUBERNETES WITH MONITORING ==
+Simple project to demonstrate skills with Docker, Kubernetes, Prometheus, and Git. A containerized web application, deployed on a Kubernetes cluster with basic monitoring.
 
-Projeto simples para demonstrar habilidades com Docker, Kubernetes, Prometheus e
-Git. Uma aplicação web containerizada, deployada em um cluster Kubernetes com
-monitoramento básico.
+== ABOUT THE PROJECT ==
 
-================================================================================
-📋 ÍNDICE
-================================================================================
+Simple web application (HTML page with a click counter) that is:
 
-1. Sobre o Projeto
-2. Tecnologias
-3. Pré-requisitos
-4. Como Executar
-5. Estrutura do Projeto
-6. Monitoramento
-7. Próximos Passos
-8. Autora
+Containerized with Docker
+Orchestrated on Kubernetes (Kind)
+Monitored with Prometheus
+Versioned with Git
+What the project demonstrates:
 
-================================================================================
-📖 SOBRE O PROJETO
-================================================================================
+Creation of Docker images
+Deployment on Kubernetes (Deployment, Service, Namespace)
+Scalability (2 replicas)
+Monitoring with Prometheus
+Clear and organized documentation
 
-Aplicação web simples (página HTML com contador de cliques) que é:
-- Containerizada com Docker
-- Orquestrada no Kubernetes (Kind)
-- Monitorada com Prometheus
-- Versionada com Git
+== TECHNOLOGIES ==
 
-O que o projeto demonstra:
-- Criação de imagens Docker
-- Deploy no Kubernetes (Deployment, Service, Namespace)
-- Escalabilidade (2 replicas)
-- Monitoramento com Prometheus
-- Documentação clara e organizada
+Docker -> Application containerization
+Kubernetes -> Container orchestration
+Kind -> Local Kubernetes cluster
+Prometheus -> Metrics collection
+Git -> Version control
 
-================================================================================
-🛠️ TECNOLOGIAS
-================================================================================
+== PREREQUISITES ==
+Before running, make sure you have installed:
 
-Docker        -> Containerização da aplicação
-Kubernetes    -> Orquestração dos containers
-Kind          -> Cluster Kubernetes local
-Prometheus    -> Coleta de métricas
-Git           -> Versionamento
+Docker
+Kind
+kubectl
+Git
 
-================================================================================
-📋 PRÉ-REQUISITOS
-================================================================================
+== HOW TO RUN ==
 
-Antes de executar, certifique-se de ter instalado:
-- Docker
-- Kind
-- kubectl
-- Git
+Clone the repository:
+git clone https://github.com/Ericaferrs/meu-app-k8s.git
+cd meu-app-k8s
 
-================================================================================
-🚀 COMO EXECUTAR
-================================================================================
+Create the Kind cluster:
+kind create cluster --name kind
 
-1. Clone o repositório:
-   git clone https://github.com/Ericaferrs/meu-app-k8s.git
-   cd meu-app-k8s
+Run the deployment:
+chmod +x deploy.sh
+./deploy.sh
 
-2. Crie o cluster Kind:
-   kind create cluster --name kind
+The script will:
 
-3. Execute o deploy:
-   chmod +x deploy.sh
-   ./deploy.sh
+Remove old resources (if they exist)
+Build the Docker image
+Load the image into Kind
+Apply Kubernetes manifests
+Show pod status
+Access the application:
+POD_NAME=kubectlgetpods−nmeu−app−lapp=meu−app−ojsonpath= 
+′
+ .items[0].metadata.name 
+′
+ )kubectlport−forward−nmeu−apppod/POD_NAME --address 0.0.0.0 8080:80
 
-   O script irá:
-   - Remover recursos antigos (se existirem)
-   - Buildar a imagem Docker
-   - Carregar a imagem no Kind
-   - Aplicar os manifests Kubernetes
-   - Mostrar o status dos pods
+Open in browser: http://localhost:8080
 
-4. Acesse a aplicação:
-   POD_NAME=$(kubectl get pods -n meu-app -l app=meu-app -o jsonpath='{.items[0].metadata.name}')
-   kubectl port-forward -n meu-app pod/$POD_NAME --address 0.0.0.0 8080:80
+Access Prometheus:
+kubectl port-forward -n meu-app service/prometheus-service --address 0.0.0.0 9090:9090
 
-   Abra no navegador: http://localhost:8080
+Open in browser: http://localhost:9090
 
-5. Acesse o Prometheus:
-   kubectl port-forward -n meu-app service/prometheus-service --address 0.0.0.0 9090:9090
+== MONITORING ==
+Prometheus is configured to collect application metrics automatically.
 
-   Abra no navegador: http://localhost:9090
+Available metrics:
 
-================================================================================
-📊 MONITORAMENTO
-================================================================================
+Pod status
+CPU and memory usage
+Custom application metrics
+Visualization: Access Prometheus via port-forward and explore metrics in the console.
 
-O Prometheus está configurado para coletar métricas da aplicação automaticamente.
+== ABOUT THE COUNTER ==
+The visit counter is currently stateless:
 
-Métricas disponíveis:
-- Status dos pods
-- Uso de CPU e memória
-- Métricas personalizadas da aplicação
+Each pod has its own memory
+The counter resets when reloading the page
+Each user has their own counter
+NEXT STEPS:
 
-Visualização:
-Acesse o Prometheus via port-forward e explore as métricas no console.
+Implement Redis for shared counter
+Use Persistent Volume for persistence
+Create Grafana dashboard
+Configure Prometheus alerts
+CI/CD with GitHub Actions
 
-================================================================================
-📝 SOBRE O CONTADOR
-================================================================================
-
-O contador de visitas atualmente é stateless (sem estado):
-- Cada pod tem sua própria memória
-- O contador zera ao recarregar a página
-- Cada usuário tem seu próprio contador
-
-PRÓXIMOS PASSOS:
-- [ ] Implementar Redis para contador compartilhado
-- [ ] Usar Persistent Volume para persistência
-- [ ] Criar dashboard no Grafana
-- [ ] Configurar alerts no Prometheus
-- [ ] CI/CD com GitHub Actions
-
-================================================================================
-Feito por Érica Ferreira
-================================================================================
+== Made by Érica Ferreira ==
