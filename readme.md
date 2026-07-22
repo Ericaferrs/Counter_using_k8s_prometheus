@@ -51,11 +51,17 @@ chmod +x deploy.sh
 The script will:
 
 Remove old resources (if they exist)
+
 Build the Docker image
+
 Load the image into Kind
+
 Apply Kubernetes manifests
+
 Show pod status
+
 Access the application:
+
 POD_NAME=kubectlgetpods−nmeu−app−lapp=meu−app−ojsonpath= 
 ′
  .items[0].metadata.name 
@@ -68,17 +74,6 @@ Access Prometheus:
 kubectl port-forward -n meu-app service/prometheus-service --address 0.0.0.0 9090:9090
 
 Open in browser: http://localhost:9090
-
-== MONITORING ==
-
-Prometheus is configured to collect application metrics automatically.
-
-Available metrics:
-
-Pod status
-CPU and memory usage
-Custom application metrics
-Visualization: Access Prometheus via port-forward and explore metrics in the console.
 
 == ABOUT THE COUNTER ==
 
