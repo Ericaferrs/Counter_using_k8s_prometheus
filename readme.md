@@ -27,6 +27,7 @@ Prometheus -> Metrics collection
 Git -> Version control
 
 == PREREQUISITES ==
+
 Before running, make sure you have installed:
 
 Docker
@@ -69,6 +70,7 @@ kubectl port-forward -n meu-app service/prometheus-service --address 0.0.0.0 909
 Open in browser: http://localhost:9090
 
 == MONITORING ==
+
 Prometheus is configured to collect application metrics automatically.
 
 Available metrics:
@@ -79,6 +81,7 @@ Custom application metrics
 Visualization: Access Prometheus via port-forward and explore metrics in the console.
 
 == ABOUT THE COUNTER ==
+
 The visit counter is currently stateless:
 
 Each pod has its own memory
